@@ -1,134 +1,21 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Acolher - Apoio à Saúde Emocional</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Ícones via Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
+<:root {
+  /* Cores Acolhedoras */
+  --fundo-principal: #f8f6f0;      /* Creme suave */
+  --fundo-card: #ffffff;           /* Branco para contraste */
+  --cor-primaria: #6b9080;         /* Verde sálvia */
+  --cor-secundaria: #a4c3b2;       /* Verde claro */
+  --cor-destaque: #eaf4f4;         /* Azul/Verde muito claro */
+  --texto-principal: #2d3748;      /* Cinza escuro suave */
+  
+  /* Bordas e Sombras Suaves */
+  --raio-borda: 16px;
+  --sombra-suave: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
 
-    <!-- Barra de Acessibilidade -->
-    <aside class="accessibility-bar" aria-label="Ferramentas de Acessibilidade">
-        <button id="btn-contrast" aria-label="Alternar Alto Contraste"><i class="fa-solid fa-circle-half-stroke"></i> Alto Contraste</button>
-        <button id="btn-font-increase" aria-label="Aumentar fonte"><i class="fa-solid fa-font"></i> A+</button>
-        <button id="btn-font-decrease" aria-label="Diminuir fonte"><i class="fa-solid fa-font"></i> A-</button>
-    </aside>
-
-    <!-- Cabeçalho e Navegação -->
-    <header class="main-header">
-        <div class="container logo-container">
-            <i class="fa-solid fa-heart-pulse logo-icon"></i>
-            <h1>Portal Acolher</h1>
-        </div>
-        <nav class="navbar" aria-label="Navegação principal">
-            <ul>
-                <li><a href="#inicio"><i class="fa-solid fa-house"></i> Início</a></li>
-                <li><a href="#escuta"><i class="fa-solid fa-comments"></i> Portal de Escuta</a></li>
-                <li><a href="#quiz"><i class="fa-solid fa-brain"></i> Quiz Interativo</a></li>
-                <li><a href="#referencias"><i class="fa-solid fa-book-bookmark"></i> Referências</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main class="container">
-        <!-- 1. Página Inicial / Banner -->
-        <section id="inicio" class="section hero-section">
-            <div class="hero-content">
-                <h2>Cuidar da mente é um ato de coragem</h2>
-                <p class="welcome-msg">
-                    Bem-vindo ao Portal de Apoio ao Estudante. Aqui você encontrará informações, orientações e apoio sobre situações vivenciadas no ambiente escolar e emocional. Você não está sozinho!
-                </p>
-                <a href="#escuta" class="btn-primary">Precisa desabafar? Clique aqui</a>
-            </div>
-            <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Grupo de estudantes sorrindo e se apoiando ao ar livre">
-            </div>
-        </section>
-
-        <!-- Informações e Orientação -->
-        <section class="section info-cards">
-            <h3>Como identificar se você precisa de ajuda?</h3>
-            <div class="cards-grid">
-                <article class="card">
-                    <i class="fa-solid fa-cloud-rain card-icon"></i>
-                    <h4>Sentimentos Frequentes</h4>
-                    <p>Tristeza persistente, ansiedade intensa ou sensação de exaustão constantes não devem ser ignoradas.</p>
-                </article>
-                <article class="card">
-                    <i class="fa-solid fa-user-group card-icon"></i>
-                    <h4>Onde Buscar Ajuda</h4>
-                    <p>Procure professores, a equipe pedagógica, a direção escolar, seus familiares ou um adulto de confiança.</p>
-                </article>
-                <article class="card">
-                    <i class="fa-solid fa-phone-volume card-icon"></i>
-                    <h4>Apoio Externo</h4>
-                    <p>O <strong>CVV (Centro de Valorização da Vida)</strong> atende gratuitamente pelo número <strong>188</strong> a qualquer hora.</p>
-                </article>
-            </div>
-        </section>
-
-        <hr class="divider">
-
-        <!-- 2. Portal de Escuta -->
-        <section id="escuta" class="section">
-            <h2><i class="fa-solid fa-comments"></i> Portal de Escuta</h2>
-            <p>Este é um espaço seguro para você expressar o que está sentindo. O formulário abaixo é **simulado**: suas palavras não serão salvas em nenhum lugar.</p>
-            
-            <form id="listening-form" class="form-container">
-                <label for="user-message">Espaço para desabafo:</label>
-                <textarea id="user-message" rows="5" placeholder="Escreva aqui como tem se sentido..." required></textarea>
-                <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i> Enviar Desabafo</button>
-            </form>
-
-            <div id="feedback-message" class="feedback-box hidden" aria-live="polite"></div>
-
-            <div class="motivational-quotes">
-                <h3><i class="fa-solid fa-star"></i> Lembre-se sempre:</h3>
-                <blockquote>"Pedir ajuda não é sinal de fraqueza, mas sim o primeiro passo para ficar bem."</blockquote>
-            </div>
-        </section>
-
-        <hr class="divider">
-
-        <!-- 3. Quiz Interativo -->
-        <section id="quiz" class="section">
-            <h2><i class="fa-solid fa-brain"></i> Quiz sobre Saúde Emocional</h2>
-            <p>Teste seus conhecimentos sobre o bem-estar no ambiente escolar.</p>
-            
-            <div id="quiz-container" class="quiz-container">
-                <!-- Perguntas serão inseridas via JavaScript -->
-            </div>
-            <button id="btn-submit-quiz" class="btn-primary">Verificar Respostas</button>
-            <div id="quiz-result" class="quiz-result-box hidden"></div>
-        </section>
-
-        <hr class="divider">
-
-        <!-- 4. Página de Referências -->
-        <section id="referencias" class="section">
-            <h2><i class="fa-solid fa-book-bookmark"></i> Referências e Fontes Confiáveis</h2>
-            <p>As informações deste portal foram baseadas em materiais e orientações oficiais de saúde e educação:</p>
-            <ul class="references-list">
-                <li><a href="https://www.gov.br/saude/pt-br" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ministério da Saúde - Saúde Mental</a></li>
-                <li><a href="https://cvv.org.br/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> CVV - Centro de Valorização da Vida (Ligue 188)</a></li>
-                <li><a href="https://www.unicef.org/brazil/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> UNICEF Brasil - Saúde Mental dos Adolescentes</a></li>
-                <li><a href="https://www.saude.pr.gov.br/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Secretaria de Estado da Saúde</a></li>
-            </ul>
-        </section>
-    </main>
-
-    <!-- Botão Voltar ao Topo -->
-    <button id="btn-top" aria-label="Voltar ao topo da página"><i class="fa-solid fa-arrow-up"></i></button>
-
-    <!-- Rodapé -->
-    <footer class="main-footer">
-        <p>&copy; 2026 Portal de Apoio ao Estudante | Projeto Acadêmico Individual</p>
-        <p>Incentivando o respeito, a empatia e o acolhimento na escola.</p>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+.card-acolhedor {
+  background-color: var(--fundo-card);
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-suave);
+  padding: 24px;
+  border: 1px solid rgba(107, 144, 128, 0.15); /* Moldura delicada */
+}
