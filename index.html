@@ -1,333 +1,523 @@
-/* =========================================================
-   PORTAL ACOLHER — JAVASCRIPT
-   ========================================================= */
-
-
-/* =========================================================
-   QUIZ INTERATIVO
-   ========================================================= */
-
-const quizQuestions = [
-    {
-        question: "O que pode ser um sinal de que uma pessoa precisa conversar com alguém?",
-        options: [
-            "Sentir tristeza ou ansiedade com frequência e intensidade",
-            "Gostar de passar algum tempo sozinha",
-            "Ter um dia ruim ocasionalmente",
-            "Preferir estudar em silêncio"
-        ],
-        correct: 0
-    },
-
-    {
-        question: "Ao perceber que um colega está sofrendo bullying, qual atitude é mais adequada?",
-        options: [
-            "Ignorar para não se envolver",
-            "Compartilhar o ocorrido nas redes sociais",
-            "Procurar um adulto de confiança e oferecer apoio ao colega",
-            "Fazer piadas para tentar melhorar o clima"
-        ],
-        correct: 2
-    },
-
-    {
-        question: "Qual dessas atitudes contribui para cuidar da saúde mental?",
-        options: [
-            "Guardar todos os problemas para si",
-            "Conversar com pessoas de confiança quando necessário",
-            "Evitar qualquer contato com outras pessoas",
-            "Ignorar sentimentos difíceis"
-        ],
-        correct: 1
-    },
-
-    {
-        question: "O que devemos fazer ao receber uma mensagem ofensiva na internet?",
-        options: [
-            "Responder com outra ofensa",
-            "Compartilhar a mensagem com outras pessoas",
-            "Guardar provas, bloquear o agressor e procurar ajuda",
-            "Criar uma conta falsa para se vingar"
-        ],
-        correct: 2
-    },
-
-    {
-        question: "Quando alguém precisa de apoio emocional, pedir ajuda significa:",
-        options: [
-            "Que a pessoa é fraca",
-            "Que ela não consegue resolver nada sozinha",
-            "Que ela está exagerando",
-            "Que ela reconhece que precisa de apoio e está buscando uma solução"
-        ],
-        correct: 3
-    }
-];
-
-
-/* Elementos do HTML */
-
-const quizContainer = document.getElementById("quiz-container");
-const btnSubmitQuiz = document.getElementById("btn-submit-quiz");
-const btnResetQuiz = document.getElementById("btn-reset-quiz");
-const quizResult = document.getElementById("quiz-result");
-
-
-/* =========================================================
-   GERAR AS PERGUNTAS
-   ========================================================= */
-
-function loadQuiz() {
-
-    quizContainer.innerHTML = "";
-
-    quizQuestions.forEach((item, questionIndex) => {
-
-        const questionBox = document.createElement("div");
-
-        questionBox.classList.add("quiz-question");
-
-        const questionTitle = document.createElement("h3");
-
-        questionTitle.textContent =
-            `${questionIndex + 1}. ${item.question}`;
-
-        questionBox.appendChild(questionTitle);
-
-
-        item.options.forEach((option, optionIndex) => {
-
-            const label = document.createElement("label");
-
-            const input = document.createElement("input");
-
-            input.type = "radio";
-
-            input.name = `question-${questionIndex}`;
-
-            input.value = optionIndex;
-
-            input.id = `question-${questionIndex}-option-${optionIndex}`;
-
-
-            const text = document.createTextNode(` ${option}`);
-
-
-            label.setAttribute(
-                "for",
-                `question-${questionIndex}-option-${optionIndex}`
-            );
-
-            label.appendChild(input);
-            label.appendChild(text);
-
-            questionBox.appendChild(label);
-        });
-
-
-        quizContainer.appendChild(questionBox);
-    });
-
-
-    /* Restaurar botões */
-
-    btnSubmitQuiz.classList.remove("hidden");
-    btnResetQuiz.classList.add("hidden");
-
-    quizResult.classList.add("hidden");
-
-    quizResult.innerHTML = "";
-}
-
-
-/* =========================================================
-   FINALIZAR QUIZ
-   ========================================================= */
-
-function finishQuiz() {
-
-    let score = 0;
-    let unanswered = 0;
-
-
-    quizQuestions.forEach((question, questionIndex) => {
-
-        const selectedAnswer = document.querySelector(
-            `input[name="question-${questionIndex}"]:checked`
-        );
-
-
-        if (!selectedAnswer) {
-
-            unanswered++;
-
-            return;
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaço Conecta VG | Saúde Mental Visconde de Guarapuava</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #f4f7f4;
+            --sage-100: #e3eae2;
+            --sage-200: #c6d5c4;
+            --sage-300: #a2b9a0;
+            --sage-500: #738f71;
+            --sage-700: #495e48;
+            --sage-900: #253325;
+            
+            --lime-main: #ccff00;
+            --lime-hover: #b3e600;
+            --lime-light: #f2ffb3;
+            --lime-dark: #88aa00;
+            
+            --text-main: #182418;
+            --text-muted: #4e604e;
+            --bg-card: #ffffff;
+            --bg-body: #edf2ed;
+            
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
+            
+            --shadow-soft: 0 10px 30px -5px rgba(37, 51, 37, 0.05);
+            --shadow-hover: 0 20px 40px -10px rgba(37, 51, 37, 0.12);
         }
 
-
-        const answer = Number(selectedAnswer.value);
-
-
-        if (answer === question.correct) {
-            score++;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
-    });
 
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
-    /* Impede finalizar sem responder tudo */
+        /* Container Limitador */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
 
-    if (unanswered > 0) {
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 16px;
+            z-index: 100;
+            margin-bottom: 32px;
+        }
 
-        quizResult.classList.remove("hidden");
+        .nav-inner {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 999px;
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-soft);
+        }
 
-        quizResult.innerHTML = `
-            <strong>Quase lá! 🌱</strong>
-            <p>
-                Você ainda precisa responder
-                <strong>${unanswered}</strong>
-                ${unanswered === 1 ? "pergunta." : "perguntas."}
-            </p>
-        `;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--sage-900);
+            text-decoration: none;
+        }
 
-        quizResult.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--lime-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(204, 255, 0, 0.4);
+        }
 
-        return;
-    }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
 
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
 
-    /* Mostrar resultado */
+        .nav-links a:hover {
+            color: var(--sage-900);
+        }
 
-    showQuizResult(score);
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+        }
 
+        .btn-lime {
+            background-color: var(--lime-main);
+            color: var(--sage-900);
+            box-shadow: 0 4px 14px rgba(204, 255, 0, 0.35);
+        }
 
-    /* Desabilitar respostas */
+        .btn-lime:hover {
+            background-color: var(--lime-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(204, 255, 0, 0.5);
+        }
 
-    const inputs = quizContainer.querySelectorAll("input");
+        .btn-sage {
+            background-color: var(--sage-500);
+            color: white;
+        }
 
-    inputs.forEach(input => {
-        input.disabled = true;
-    });
+        .btn-sage:hover {
+            background-color: var(--sage-700);
+            transform: translateY(-2px);
+        }
 
+        /* HERO SECTION */
+        .hero {
+            padding: 40px 0 60px;
+        }
 
-    /* Trocar botões */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+        }
 
-    btnSubmitQuiz.classList.add("hidden");
-    btnResetQuiz.classList.remove("hidden");
+        .hero-card {
+            background: linear-gradient(135deg, var(--sage-500) 0%, var(--sage-700) 100%);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
 
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: var(--lime-main);
+            opacity: 0.15;
+            border-radius: 50%;
+            filter: blur(40px);
+        }
 
-    quizResult.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-}
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
 
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--lime-main);
+            border-radius: 50%;
+        }
 
-/* =========================================================
-   RESULTADO
-   ========================================================= */
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
 
-function showQuizResult(score) {
+        .hero-title span {
+            color: var(--lime-main);
+        }
 
-    let title;
-    let message;
-    let icon;
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--sage-100);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
 
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
 
-    if (score === 5) {
+        /* BENTO GRID SECTION */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--sage-900);
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
 
-        icon = "🌟";
-        title = "Excelente resultado!";
-        message =
-            "Você demonstrou compreender muito bem a importância do respeito, da empatia e do cuidado com a saúde mental.";
+        .section-desc {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            font-size: 1.05rem;
+        }
 
-    } else if (score >= 3) {
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
 
-        icon = "🌿";
-        title = "Muito bem!";
-        message =
-            "Você mostrou um bom conhecimento sobre situações relacionadas ao bem-estar, ao respeito e à busca por ajuda.";
+        .bento-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
 
-    } else if (score >= 1) {
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
 
-        icon = "💚";
-        title = "Continue aprendendo!";
-        message =
-            "O quiz é uma oportunidade para refletir. Procure conhecer mais sobre saúde mental, empatia e formas de buscar ajuda.";
+        .bento-card.col-span-2 {
+            grid-column: span 2;
+        }
 
-    } else {
+        .bento-card.accent-lime {
+            background: var(--lime-light);
+            border: 1px solid rgba(204, 255, 0, 0.4);
+        }
 
-        icon = "🌱";
-        title = "Que tal tentar novamente?";
-        message =
-            "Não se preocupe com a pontuação. O mais importante é aprender e refletir sobre como podemos cuidar melhor de nós mesmos e das outras pessoas.";
-    }
+        .bento-card.accent-sage {
+            background: var(--sage-100);
+        }
 
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--sage-100);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
 
-    const percentage = Math.round(
-        (score / quizQuestions.length) * 100
-    );
+        .accent-lime .card-icon {
+            background: var(--lime-main);
+        }
 
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--sage-900);
+            margin-bottom: 12px;
+        }
 
-    quizResult.innerHTML = `
-        <div class="result-content">
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
 
-            <div style="font-size: 2.2rem; margin-bottom: 8px;">
-                ${icon}
-            </div>
+        /* RESPIRAÇÃO INTERATIVA */
+        .breath-container {
+            text-align: center;
+            padding: 20px 0;
+        }
 
-            <h3>${title}</h3>
+        .breath-circle {
+            width: 120px;
+            height: 120px;
+            background: var(--lime-main);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--sage-900);
+            box-shadow: 0 0 30px rgba(204, 255, 0, 0.6);
+            animation: breathe 8s infinite ease-in-out;
+        }
 
-            <p>
-                Você acertou
-                <strong>${score} de ${quizQuestions.length}</strong>
-                perguntas.
-            </p>
+        @keyframes breathe {
+            0%, 100% { transform: scale(0.85); box-shadow: 0 0 15px rgba(204, 255, 0, 0.4); }
+            50% { transform: scale(1.15); box-shadow: 0 0 45px rgba(204, 255, 0, 0.8); }
+        }
 
-            <p>
-                Aproveitamento:
-                <strong>${percentage}%</strong>
-            </p>
+        /* MURAL DE MENSAGENS */
+        .mural-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-            <p>
-                ${message}
-            </p>
+        .mural-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            border-left: 4px solid var(--sage-500);
+        }
 
+        /* AJUDA URGENTE */
+        .help-banner {
+            background: var(--sage-900);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .help-info h3 {
+            font-size: 1.8rem;
+            color: var(--lime-main);
+            margin-bottom: 8px;
+        }
+
+        .help-info p {
+            color: var(--sage-200);
+            max-width: 600px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--sage-200);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-300);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-card.col-span-2 { grid-column: span 1; }
+            .help-banner { flex-direction: column; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav class="nav-inner">
+                <a href="#" class="logo">
+                    <div class="logo-icon">🍃</div>
+                    Espaço Conecta VG
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#ferramentas">Ferramentas</a></li>
+                    <li><a href="#mural">Mural VG</a></li>
+                    <li><a href="#apoio">Apoio Escolar</a></li>
+                </ul>
+                <a href="#ajuda" class="btn btn-lime">Precisa Falar? 💚</a>
+            </nav>
         </div>
-    `;
+    </header>
 
-    quizResult.classList.remove("hidden");
-}
+    <!-- MAIN CONTAINER -->
+    <main class="container">
 
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-card">
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        Colégio Visconde de Guarapuava
+                    </div>
+                    <h1 class="hero-title">Respira. Você não precisa carregar tudo <span>sozinho(a)</span>.</h1>
+                    <p class="hero-subtitle">Um portal de acolhimento, desabafo seguro e equilíbrio mental criado para os estudantes do Visconde.</p>
+                    <div class="hero-actions">
+                        <a href="#respiro" class="btn btn-lime">Pausa para Respirar 🧘‍♂️</a>
+                        <a href="#mural" class="btn btn-sage">Mural de Apoio ✨</a>
+                    </div>
+                </div>
 
-/* =========================================================
-   TENTAR NOVAMENTE
-   ========================================================= */
+                <div class="bento-card accent-lime">
+                    <div>
+                        <div class="card-icon">⚡</div>
+                        <h3 class="card-title">Sossegando a Mente</h3>
+                        <p class="card-text">Em dias de prova ou pressão, use o método 5-4-3-2-1 para voltar para o presente.</p>
+                    </div>
+                    <a href="#ferramentas" style="color: var(--sage-900); font-weight: 700; text-decoration: none;">Ver técnica completa →</a>
+                </div>
+            </div>
+        </section>
 
-function resetQuiz() {
+        <!-- BENTO GRID CONTENT -->
+        <section id="ferramentas">
+            <h2 class="section-title">Seu Kit de Bem-Estar 🌿</h2>
+            <p class="section-desc">Pequenas práticas diárias para deixar a rotina escolar mais leve.</p>
 
-    loadQuiz();
+            <div class="bento-grid">
+                
+                <!-- CARD RESPIRAÇÃO -->
+                <div class="bento-card col-span-2" id="respiro">
+                    <div>
+                        <div class="card-icon">🌬️</div>
+                        <h3 class="card-title">Respiro do Limão (4-4-6)</h3>
+                        <p class="card-text">Siga a animação abaixo: Inspire profundamente quando o círculo expandir e solte o ar devagar quando encolher.</p>
+                    </div>
+                    <div class="breath-container">
+                        <div class="breath-circle">RESPIRA</div>
+                    </div>
+                </div>
 
-    quizContainer.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
+                <!-- CARD MURAL -->
+                <div class="bento-card accent-sage" id="mural">
+                    <div>
+                        <div class="card-icon">💬</div>
+                        <h3 class="card-title">Mural Sem Filtro VG</h3>
+                        <p class="card-text">Recados de apoio enviados por alunos da nossa escola:</p>
+                        <div class="mural-list">
+                            <div class="mural-item">"Nenhuma nota define quem você é. Força no Simulado!" — Aluno do 3º Ano</div>
+                            <div class="mural-item">"Tudo bem não estar bem todos os dias. Vai passar!" — Anon</div>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- CARD PROVAS & ROTINA -->
+                <div class="bento-card">
+                    <div class="card-icon">📚</div>
+                    <h3 class="card-title">Provas sem Surto</h3>
+                    <p class="card-text">Aprenda a estudar com a técnica Pomodoro sem esgotar sua energia mental.</p>
+                </div>
 
-/* =========================================================
-   EVENTOS
-   ========================================================= */
+                <!-- CARD APOIO ESCOLAR -->
+                <div class="bento-card col-span-2" id="apoio">
+                    <div class="card-icon">🏫</div>
+                    <h3 class="card-title">Apoio Pedagógico & Escolar no VG</h3>
+                    <p class="card-text">Você sabia que o Colégio Visconde conta com orientação escolar para te escutar sem julgamentos? Se precisar conversar sobre rotina, conflitos ou ansiedade, procure a equipe de pedagogia na recepção.</p>
+                </div>
 
-btnSubmitQuiz.addEventListener("click", finishQuiz);
+            </div>
+        </section>
 
-btnResetQuiz.addEventListener("click", resetQuiz);
+        <!-- AJUDA URGENTE BANNER -->
+        <section class="help-banner" id="ajuda">
+            <div class="help-info">
+                <h3>Precisa de suporte agora?</h3>
+                <p>Se estiver passando por um momento muito difícil, lembre-se de que existem canais gratuitos, anônimos e disponíveis 24 horas por dia.</p>
+            </div>
+            <div>
+                <a href="https://cvv.org.br" target="_blank" class="btn btn-lime" style="font-size: 1.1rem; padding: 16px 32px;">Ligue 188 (CVV) 📞</a>
+            </div>
+        </section>
 
+    </main>
 
-/* =========================================================
-   INICIAR QUIZ
-   ========================================================= */
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p><strong>Espaço Conecta VG</strong> — Um projeto feito com carinho para a comunidade do Colégio Visconde de Guarapuava.</p>
+            <p style="margin-top: 8px; opacity: 0.8;">Guarapuava - PR | Verde Sálvia & Verde Limão 🍃⚡</p>
+        </div>
+    </footer>
 
-loadQuiz();
+</body>
+</html>
