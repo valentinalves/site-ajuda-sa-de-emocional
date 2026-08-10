@@ -1,964 +1,604 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Espaço Conecta Visconde</title>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #15803d;
-      --primary-dark: #166534;
-      --primary-light: #22c55e;
-      --bg-light: #f0fdf4;
-      --card-bg: #ffffff;
-      --text-main: #14532d;
-      --text-muted: #4b5563;
-      --accent: #eab308;
-      --radius: 16px;
-      --shadow: 0 10px 25px -5px rgba(21, 128, 61, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-light);
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* --- TOPO E NAVEGAÇÃO --- */
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: white;
-      padding: 1rem 2rem;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .logo i {
-      color: var(--accent);
-    }
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: #e2e8f0;
-      text-decoration: none;
-      padding: 0.6rem 1.1rem;
-      border-radius: 20px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      cursor: pointer;
-    }
-
-    nav a:hover, nav a.active {
-      background-color: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    /* --- CONTEÚDO (SPA) --- */
-    main {
-      max-width: 1100px;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
-      flex: 1;
-      width: 100%;
-    }
-
-    .page-section {
-      display: none;
-      animation: fadeIn 0.4s ease-in-out forwards;
-    }
-
-    .page-section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* --- CARROSSEL --- */
-    .carousel-container {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      margin-bottom: 2.5rem;
-      max-height: 420px;
-      background-color: #052e16;
-    }
-
-    .carousel-slides {
-      display: flex;
-      transition: transform 0.5s ease-in-out;
-      height: 420px;
-    }
-
-    .slide {
-      min-width: 100%;
-      position: relative;
-    }
-
-    .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.75);
-    }
-
-    .slide-caption {
-      position: absolute;
-      bottom: 2rem;
-      left: 2rem;
-      right: 2rem;
-      color: white;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-      background: rgba(21, 128, 61, 0.65);
-      backdrop-filter: blur(4px);
-      padding: 1.2rem;
-      border-radius: 12px;
-      border-left: 4px solid var(--accent);
-    }
-
-    .slide-caption h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(4px);
-      border: none;
-      color: white;
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1.2rem;
-      transition: 0.3s;
-    }
-
-    .carousel-btn:hover {
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--primary-dark);
-    }
-
-    .carousel-btn.prev { left: 1rem; }
-    .carousel-btn.next { right: 1rem; }
-
-    /* --- TÍTULOS E CARDS --- */
-    .section-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .section-header h2 {
-      color: var(--primary-dark);
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      padding: 1.8rem;
-      box-shadow: var(--shadow);
-      border: 1px solid #dcfce7;
-      transition: transform 0.3s ease;
-      position: relative;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .verse-card {
-      background: linear-gradient(135deg, #ffffff, #f0fdf4);
-      border-left: 5px solid var(--primary);
-    }
-
-    .verse-card i.quote-icon {
-      font-size: 2rem;
-      color: var(--primary);
-      opacity: 0.2;
-      position: absolute;
-      top: 1.2rem;
-      right: 1.2rem;
-    }
-
-    .verse-title {
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 0.8rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .verse-text {
-      font-style: italic;
-      color: #334155;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-
-    .verse-ref {
-      font-weight: 600;
-      color: var(--primary);
-      text-align: right;
-      font-size: 0.9rem;
-    }
-
-    /* --- REDE DE APOIO --- */
-    .support-group {
-      margin-bottom: 2rem;
-    }
-
-    .support-group h3 {
-      color: var(--primary-dark);
-      border-bottom: 2px solid #bbf7d0;
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .person-card {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: var(--card-bg);
-      padding: 1.2rem;
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      border: 1px solid #dcfce7;
-    }
-
-    .person-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-    }
-
-    .person-info h4 {
-      color: var(--primary-dark);
-      font-size: 1.1rem;
-    }
-
-    .person-info p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .banner-support {
-      background: linear-gradient(135deg, #dcfce7, #f0fdf4);
-      border: 1px solid #bbf7d0;
-      border-radius: var(--radius);
-      padding: 1.8rem;
-      margin-top: 2rem;
-      text-align: center;
-    }
-
-    .banner-support h3 {
-      color: var(--primary-dark);
-      margin-bottom: 0.8rem;
-    }
-
-    /* --- POMODORO --- */
-    .pomodoro-box {
-      background: var(--card-bg);
-      max-width: 500px;
-      margin: 0 auto;
-      padding: 2.5rem;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid #bbf7d0;
-      text-align: center;
-    }
-
-    .timer-display {
-      font-size: 4.5rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin: 1.5rem 0;
-      font-family: monospace;
-    }
-
-    .timer-modes {
-      display: flex;
-      justify-content: center;
-      gap: 0.8rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .mode-btn {
-      padding: 0.5rem 1rem;
-      border: 1px solid #bbf7d0;
-      border-radius: 20px;
-      background: transparent;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: 0.3s;
-    }
-
-    .mode-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    .controls-btn {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-    }
-
-    .btn {
-      padding: 0.8rem 1.8rem;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
-    /* --- PLANO DE ESTUDOS --- */
-    .routine-form {
-      background: var(--card-bg);
-      padding: 2rem;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      border: 1px solid #bbf7d0;
-      margin-bottom: 2rem;
-    }
-
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      color: var(--primary-dark);
-    }
-
-    .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 0.8rem;
-      border: 1px solid #bbf7d0;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline-color: var(--primary);
-    }
-
-    .plan-result {
-      display: none;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: var(--shadow);
-    }
-
-    .plan-result.active {
-      display: block;
-    }
-
-    .plan-result h3 {
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-    }
-
-    .schedule-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.8rem 0;
-      border-bottom: 1px dashed #bbf7d0;
-    }
-
-    /* --- FUNDOS SONOROS --- */
-    .sound-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .sound-card {
-      background: var(--card-bg);
-      padding: 2rem;
-      border-radius: var(--radius);
-      text-align: center;
-      box-shadow: var(--shadow);
-      border: 1px solid #dcfce7;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .sound-card:hover {
-      border-color: var(--primary);
-    }
-
-    .sound-card.playing {
-      background: #dcfce7;
-      border-color: var(--primary);
-      box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
-    }
-
-    .sound-icon {
-      font-size: 2.5rem;
-      color: var(--primary);
-      margin-bottom: 1rem;
-    }
-
-    /* --- RODAPÉ --- */
-    footer {
-      background: #052e16;
-      color: #86efac;
-      text-align: center;
-      padding: 1.5rem;
-      margin-top: auto;
-      font-size: 0.9rem;
-    }
-
-    footer span {
-      color: #ffffff;
-      font-weight: 600;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaço Conecta VG | Saúde Mental Visconde de Guarapuava</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage-50: #f4f7f4;
+            --sage-100: #e3eae2;
+            --sage-200: #c6d5c4;
+            --sage-300: #a2b9a0;
+            --sage-500: #738f71;
+            --sage-700: #495e48;
+            --sage-900: #253325;
+           
+            --lime-main: #ccff00;
+            --lime-hover: #b3e600;
+            --lime-light: #f2ffb3;
+            --lime-dark: #88aa00;
+           
+            --text-main: #182418;
+            --text-muted: #4e604e;
+            --bg-card: #ffffff;
+            --bg-body: #edf2ed;
+           
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
+           
+            --shadow-soft: 0 10px 30px -5px rgba(37, 51, 37, 0.05);
+            --shadow-hover: 0 20px 40px -10px rgba(37, 51, 37, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container Limitador */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 16px;
+            z-index: 100;
+            margin-bottom: 32px;
+        }
+
+        .nav-inner {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 999px;
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--sage-900);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--lime-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(204, 255, 0, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage-900);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-lime {
+            background-color: var(--lime-main);
+            color: var(--sage-900);
+            box-shadow: 0 4px 14px rgba(204, 255, 0, 0.35);
+        }
+
+        .btn-lime:hover {
+            background-color: var(--lime-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(204, 255, 0, 0.5);
+        }
+
+        .btn-sage {
+            background-color: var(--sage-500);
+            color: white;
+        }
+
+        .btn-sage:hover {
+            background-color: var(--sage-700);
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 40px 0 60px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, var(--sage-500) 0%, var(--sage-700) 100%);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: var(--lime-main);
+            opacity: 0.15;
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--lime-main);
+            border-radius: 50%;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title span {
+            color: var(--lime-main);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--sage-100);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* BENTO GRID SECTION */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--sage-900);
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            font-size: 1.05rem;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .bento-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .bento-card.col-span-2 {
+            grid-column: span 2;
+        }
+
+        .bento-card.accent-lime {
+            background: var(--lime-light);
+            border: 1px solid rgba(204, 255, 0, 0.4);
+        }
+
+        .bento-card.accent-sage {
+            background: var(--sage-100);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--sage-100);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .accent-lime .card-icon {
+            background: var(--lime-main);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--sage-900);
+            margin-bottom: 12px;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* RESPIRAÇÃO INTERATIVA */
+        .breath-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .breath-circle {
+            width: 130px;
+            height: 130px;
+            background: var(--lime-main);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--sage-900);
+            box-shadow: 0 0 30px rgba(204, 255, 0, 0.6);
+            animation: breathe 14s infinite ease-in-out;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(0.85); box-shadow: 0 0 15px rgba(204, 255, 0, 0.4); }
+            28% { transform: scale(1.25); box-shadow: 0 0 45px rgba(204, 255, 0, 0.8); } /* Inspire 4s */
+            57% { transform: scale(1.25); box-shadow: 0 0 45px rgba(204, 255, 0, 0.8); } /* Segure 4s */
+            100% { transform: scale(0.85); box-shadow: 0 0 15px rgba(204, 255, 0, 0.4); } /* Expire 6s */
+        }
+
+        /* MURAL DE MENSAGENS E INPUT */
+        .mural-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .mural-item {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            border-left: 4px solid var(--sage-500);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .mural-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .mural-input {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--sage-300);
+            outline: none;
+            font-size: 0.85rem;
+        }
+
+        .mural-input:focus {
+            border-color: var(--sage-700);
+        }
+
+        /* AJUDA URGENTE */
+        .help-banner {
+            background: var(--sage-900);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .help-info h3 {
+            font-size: 1.8rem;
+            color: var(--lime-main);
+            margin-bottom: 8px;
+        }
+
+        .help-info p {
+            color: var(--sage-200);
+            max-width: 600px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--sage-200);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--sage-300);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-card.col-span-2 { grid-column: span 1; }
+            .help-banner { flex-direction: column; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- NAVEGAÇÃO SUPERIOR -->
-  <header>
-    <div class="nav-container">
-      <div class="logo">
-        <i class="fa-solid fa-leaf"></i>
-        <span>Espaço Conecta Visconde</span>
-      </div>
-      <nav>
-        <ul>
-          <li><a class="nav-link active" onclick="switchPage('home')"><i class="fa-solid fa-house"></i> Início</a></li>
-          <li><a class="nav-link" onclick="switchPage('apoio')"><i class="fa-solid fa-hand-holding-heart"></i> Rede de Apoio</a></li>
-          <li><a class="nav-link" onclick="switchPage('pomodoro')"><i class="fa-solid fa-clock"></i> Técnica Pomodoro</a></li>
-          <li><a class="nav-link" onclick="switchPage('plano')"><i class="fa-solid fa-calendar-check"></i> Plano de Estudos</a></li>
-          <li><a class="nav-link" onclick="switchPage('sons')"><i class="fa-solid fa-headphones"></i> Fundos Sonoros</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav class="nav-inner">
+                <a href="#" class="logo">
+                    <div class="logo-icon">🍃</div>
+                    Espaço Conecta VG
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#ferramentas">Ferramentas</a></li>
+                    <li><a href="#mural">Mural VG</a></li>
+                    <li><a href="#apoio">Apoio Escolar</a></li>
+                </ul>
+                <a href="#ajuda" class="btn btn-lime">Precisa Falar? 💚</a>
+            </nav>
+        </div>
+    </header>
 
-  <main>
-    <!-- 1. PÁGINA INICIAL -->
-    <section id="home" class="page-section active">
-      <div class="carousel-container">
-        <div class="carousel-slides" id="carouselSlides">
-          <div class="slide">
-            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop" alt="Colégio Visconde">
-            <div class="slide-caption">
-              <h3>Colégio Estadual Visconde de Guarapuava</h3>
-              <p>Tradição, acolhimento e dedicação ao seu crescimento acadêmico e pessoal.</p>
+    <!-- MAIN CONTAINER -->
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-card">
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        Colégio Visconde de Guarapuava
+                    </div>
+                    <h1 class="hero-title">Respira. Você não precisa carregar tudo <span>sozinho(a)</span>.</h1>
+                    <p class="hero-subtitle">Um portal de acolhimento, desabafo seguro e equilíbrio mental criado para os estudantes do Visconde.</p>
+                    <div class="hero-actions">
+                        <a href="#respiro" class="btn btn-lime">Pausa para Respirar 🧘‍♂️</a>
+                        <a href="#mural" class="btn btn-sage">Mural de Apoio ✨</a>
+                    </div>
+                </div>
+
+                <div class="bento-card accent-lime">
+                    <div>
+                        <div class="card-icon">⚡</div>
+                        <h3 class="card-title">Sossegando a Mente</h3>
+                        <p class="card-text">Em dias de prova ou pressão, use o método 5-4-3-2-1 para voltar para o presente.</p>
+                    </div>
+                    <a href="#ferramentas" onclick="mostrarTecnica54321()" style="color: var(--sage-900); font-weight: 700; text-decoration: none;">Ver técnica completa →</a>
+                </div>
             </div>
-          </div>
-          <div class="slide">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="Espaço Escolar">
-            <div class="slide-caption">
-              <h3>Um Espaço de Acolhimento</h3>
-              <p>Você não precisa carregar o peso do mundo sozinho. Estamos aqui com você!</p>
+        </section>
+
+        <!-- BENTO GRID CONTENT -->
+        <section id="ferramentas">
+            <h2 class="section-title">Seu Kit de Bem-Estar 🌿</h2>
+            <p class="section-desc">Pequenas práticas diárias para deixar a rotina escolar mais leve.</p>
+
+            <div class="bento-grid">
+               
+                <!-- CARD RESPIRAÇÃO -->
+                <div class="bento-card col-span-2" id="respiro">
+                    <div>
+                        <div class="card-icon">🌬️</div>
+                        <h3 class="card-title">Respiro do Limão (4-4-6)</h3>
+                        <p class="card-text">Siga a animação abaixo: Inspire por 4s, segure o ar por 4s e expire calmamente por 6s.</p>
+                    </div>
+                    <div class="breath-container">
+                        <div class="breath-circle" id="breathText">INSPIRE</div>
+                    </div>
+                </div>
+
+                <!-- CARD MURAL -->
+                <div class="bento-card accent-sage" id="mural">
+                    <div>
+                        <div class="card-icon">💬</div>
+                        <h3 class="card-title">Mural Sem Filtro VG</h3>
+                        <p class="card-text">Recados de apoio enviados por alunos da nossa escola:</p>
+                        <div class="mural-list" id="muralList">
+                            <div class="mural-item">"Nenhuma nota define quem você é. Força no Simulado!" — Aluno do 3º Ano</div>
+                            <div class="mural-item">"Tudo bem não estar bem todos os dias. Vai passar!" — Anônimo</div>
+                        </div>
+                    </div>
+                    <form class="mural-form" id="muralForm">
+                        <input type="text" id="muralMsg" class="mural-input" placeholder="Deixe um recado positivo..." required maxlength="100">
+                        <button type="submit" class="btn btn-lime" style="padding: 8px 16px; font-size: 0.85rem;">Enviar</button>
+                    </form>
+                </div>
+
+                <!-- CARD PROVAS & ROTINA -->
+                <div class="bento-card">
+                    <div class="card-icon">📚</div>
+                    <h3 class="card-title">Provas sem Surto</h3>
+                    <p class="card-text">Aprenda a estudar com a técnica Pomodoro (25min foco / 5min descanso) sem esgotar sua energia mental.</p>
+                </div>
+
+                <!-- CARD APOIO ESCOLAR -->
+                <div class="bento-card col-span-2" id="apoio">
+                    <div class="card-icon">🏫</div>
+                    <h3 class="card-title">Apoio Pedagógico & Escolar no VG</h3>
+                    <p class="card-text">Você sabia que o Colégio Visconde conta com orientação escolar para te escutar sem julgamentos? Se precisar conversar sobre rotina, conflitos ou ansiedade, procure a equipe de pedagogia na recepção.</p>
+                </div>
+
             </div>
-          </div>
-          <div class="slide">
-            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=1200&auto=format&fit=crop" alt="Estudantes em Atividade">
-            <div class="slide-caption">
-              <h3>Seu Futuro Começa Aqui</h3>
-              <p>Organize seus estudos, cuide da sua mente e fortaleça o seu coração.</p>
+        </section>
+
+        <!-- AJUDA URGENTE BANNER -->
+        <section class="help-banner" id="ajuda">
+            <div class="help-info">
+                <h3>Precisa de suporte agora?</h3>
+                <p>Se estiver passando por um momento muito difícil, lembre-se de que existem canais gratuitos, anônimos e disponíveis 24 horas por dia.</p>
             </div>
-          </div>
-        </div>
-        <button class="carousel-btn prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
-        <button class="carousel-btn next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
-      </div>
-
-      <div class="section-header">
-        <h2>Você Nunca Está Sozinho! 💚</h2>
-        <p>Independente do momento ou desafio que esteja enfrentando, lembre-se: há sempre um Pai amado esperando por você de braços abertos.</p>
-      </div>
-
-      <div class="cards-grid">
-        <div class="card verse-card">
-          <i class="fa-solid fa-quote-right quote-icon"></i>
-          <div class="verse-title">
-            <i class="fa-solid fa-heart"></i> O Pai Te Espera de Braços Abertos
-          </div>
-          <p class="verse-text">"E, levantando-se, foi para seu pai. Quando ainda estava longe, seu pai o viu e foi movido de íntima compaixão e, correndo, lançou-se-lhe ao pescoço e o beijou."</p>
-          <p class="verse-ref">Lucas 15:20</p>
-        </div>
-
-        <div class="card verse-card">
-          <i class="fa-solid fa-quote-right quote-icon"></i>
-          <div class="verse-title">
-            <i class="fa-solid fa-shield-halved"></i> Força nas Dificuldades
-          </div>
-          <p class="verse-text">"Por isso não tema, pois estou com você; não se aproxime com medo, pois sou o seu Deus. Eu o fortalecerei e o ajudarei; eu o segurarei com a minha mão direita vitoriosa."</p>
-          <p class="verse-ref">Isaías 41:10</p>
-        </div>
-
-        <div class="card verse-card">
-          <i class="fa-solid fa-quote-right quote-icon"></i>
-          <div class="verse-title">
-            <i class="fa-solid fa-hands-holding"></i> Acolhimento e Descanso
-          </div>
-          <p class="verse-text">"Venham a mim, todos os que estão cansados e sobrecarregados, e eu darei descanso a vocês."</p>
-          <p class="verse-ref">Mateus 11:28</p>
-        </div>
-
-        <div class="card verse-card">
-          <i class="fa-solid fa-quote-right quote-icon"></i>
-          <div class="verse-title">
-            <i class="fa-solid fa-compass"></i> Um Plano de Esperança
-          </div>
-          <p class="verse-text">"Porque sou eu que conheço os planos que tenho para vocês', diz o Senhor, 'planos de fazê-los prosperar e não de causar dano, planos de dar a vocês esperança e um futuro.'"</p>
-          <p class="verse-ref">Jeremias 29:11</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. PÁGINA REDE DE APOIO -->
-    <section id="apoio" class="page-section">
-      <div class="section-header">
-        <h2>Sua Rede de Apoio no Colégio</h2>
-        <p>Estes são ótimos profissionais prontos para te escutar, aconselhar e orientar sempre que precisar de ajuda!</p>
-      </div>
-
-      <div class="support-group">
-        <h3><i class="fa-solid fa-user-tie"></i> Direção</h3>
-        <div class="cards-grid">
-          <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-user-shield"></i></div>
-            <div class="person-info">
-              <h4>Néia</h4>
-              <p>Diretora</p>
+            <div>
+                <a href="https://cvv.org.br" target="_blank" rel="noopener noreferrer" class="btn btn-lime" style="font-size: 1.1rem; padding: 16px 32px;">Ligue 188 (CVV) 📞</a>
             </div>
-          </div>
-          <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-user-check"></i></div>
-            <div class="person-info">
-              <h4>Débora</h4>
-              <p>Diretora</p>
-            </div>
-          </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p><strong>Espaço Conecta VG</strong> — Um projeto feito com carinho para a comunidade do Colégio Visconde de Guarapuava.</p>
+            <p style="margin-top: 8px; opacity: 0.8;">Guarapuava - PR | Verde Sálvia & Verde Limão 🍃⚡</p>
         </div>
-      </div>
+    </footer>
 
-      <div class="support-group">
-        <h3><i class="fa-solid fa-graduation-cap"></i> Pedagogos</h3>
-        <div class="cards-grid">
-          <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-user-graduate"></i></div>
-            <div class="person-info">
-              <h4>Neli</h4>
-              <p>Pedagoga</p>
-            </div>
-          </div>
-          <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-user"></i></div>
-            <div class="person-info">
-              <h4>Giesi</h4>
-              <p>Pedagogo</p>
-            </div>
-          </div>
-          <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-user-gear"></i></div>
-            <div class="person-info">
-              <h4>Reni</h4>
-              <p>Pedagoga</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="support-group">
-        <h3><i class="fa-solid fa-chalkboard-user"></i> Professores</h3>
-        <div class="cards-grid">
-          <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-book-open"></i></div>
-            <div class="person-info">
-              <h4>Prof. Johann</h4>
-              <p>Professor</p>
-            </div>
-          </div>
-          <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-book-bookmark"></i></div>
-            <div class="person-info">
-              <h4>Prof. Marianna</h4>
-              <p>Professora</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="banner-support">
-        <h3>🌟 Lembre-se: Você tem a quem recorrer!</h3>
-        <p>Se você precisa de ajuda com matérias, questões pessoais ou um conselho amigo, procure qualquer um de nossos diretores, pedagogos ou professores. São profissionais incríveis preparados para te apoiar!</p>
-      </div>
-    </section>
-
-    <!-- 3. PÁGINA POMODORO -->
-    <section id="pomodoro" class="page-section">
-      <div class="section-header">
-        <h2>Técnica Pomodoro</h2>
-        <p>Divida seu estudo em blocos focados e pausas estratégicas para aumentar o aprendizado sem cansar a mente.</p>
-      </div>
-
-      <div class="pomodoro-box">
-        <div class="timer-modes">
-          <button class="mode-btn active" id="modeFocus" onclick="setTimerMode('focus')">Foco (25 min)</button>
-          <button class="mode-btn" id="modeShort" onclick="setTimerMode('short')">Pausa Curta (5 min)</button>
-          <button class="mode-btn" id="modeLong" onclick="setTimerMode('long')">Pausa Longa (15 min)</button>
-        </div>
-
-        <div class="timer-display" id="timerDisplay">25:00</div>
-
-        <div class="controls-btn">
-          <button class="btn btn-primary" id="btnStart" onclick="toggleTimer()"><i class="fa-solid fa-play"></i> Iniciar</button>
-          <button class="btn btn-secondary" onclick="resetTimer()"><i class="fa-solid fa-rotate-right"></i> Reiniciar</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. PÁGINA PLANO DE ESTUDOS -->
-    <section id="plano" class="page-section">
-      <div class="section-header">
-        <h2>Sugestão de Plano de Estudos</h2>
-        <p>Preencha os detalhes da sua rotina diária para criar um cronograma adaptado às suas necessidades.</p>
-      </div>
-
-      <div class="routine-form">
-        <div class="form-group">
-          <label for="periodoEcolar"><i class="fa-solid fa-school"></i> Qual o seu período de aulas no Colégio Visconde?</label>
-          <select id="periodoEcolar">
-            <option value="manha">Manhã (07:30 - 12:00)</option>
-            <option value="tarde">Tarde (13:00 - 17:30)</option>
-            <option value="noite">Noite (18:50 - 22:30)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="tempoLivre"><i class="fa-solid fa-hourglass-half"></i> Quanto tempo livre você tem para estudar em casa?</label>
-          <select id="tempoLivre">
-            <option value="1">1 hora diária</option>
-            <option value="2">2 horas diárias</option>
-            <option value="3">3 ou mais horas diárias</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="descricaoRotina"><i class="fa-solid fa-pen"></i> Descreva brevemente seu dia (ex: horário que acorda, compromissos, tarefas):</label>
-          <textarea id="descricaoRotina" rows="3" placeholder="Ex: Acordo às 6h, vou para a aula, chego às 12:30h, ajudo nas tarefas de casa até às 15h..."></textarea>
-        </div>
-
-        <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="gerarPlano()"><i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Cronograma Recomendado</button>
-      </div>
-
-      <div class="plan-result" id="planResult">
-        <h3><i class="fa-solid fa-calendar-days"></i> Seu Plano de Estudos Personalizado</h3>
-        <div id="planContent"></div>
-      </div>
-    </section>
-
-    <!-- 5. PÁGINA FUNDOS SONOROS -->
-    <section id="sons" class="page-section">
-      <div class="section-header">
-        <h2>Fundos Sonoros para Estudos</h2>
-        <p>Escolha um dos sons abaixo para ligar/desligar enquanto foca nos conteúdos das matérias.</p>
-      </div>
-
-      <div class="sound-cards">
-        <div class="sound-card" id="sound-white" onclick="toggleSound('white')">
-          <div class="sound-icon"><i class="fa-solid fa-sliders"></i></div>
-          <h3>Ruído Branco</h3>
-          <p>Mascara barulhos externos e melhora a concentração.</p>
-        </div>
-
-        <div class="sound-card" id="sound-rain" onclick="toggleSound('rain')">
-          <div class="sound-icon"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
-          <h3>Som de Chuva</h3>
-          <p>Relaxante e ideal para leitura de textos e conteúdos teóricos.</p>
-        </div>
-
-        <div class="sound-card" id="sound-fire" onclick="toggleSound('fire')">
-          <div class="sound-icon"><i class="fa-solid fa-fire"></i></div>
-          <h3>Som de Fogueira</h3>
-          <p>Sensação aconchegante para foco contínuo.</p>
-        </div>
-
-        <div class="sound-card" id="sound-waves" onclick="toggleSound('waves')">
-          <div class="sound-icon"><i class="fa-solid fa-water"></i></div>
-          <h3>Ondas do Mar</h3>
-          <p>Tranquilidade para aliviar o estresse dos estudos.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>Espaço Conecta Visconde</strong> • Colégio Estadual Visconde de Guarapuava</p>
-    <p style="margin-top: 0.3rem;">Construindo conexões, aprendizado e suporte diário.</p>
-  </footer>
-
-  <script>
-    /* NAVEGAÇÃO SPA */
-    function switchPage(pageId) {
-      document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
-      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-
-      const targetSection = document.getElementById(pageId);
-      if(targetSection) targetSection.classList.add('active');
-
-      event.currentTarget.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* CARROSSEL DE FOTOS */
-    let currentSlide = 0;
-    const slides = document.querySelectorAll('.slide');
-
-    function moveSlide(direction) {
-      currentSlide = (currentSlide + direction + slides.length) % slides.length;
-      document.getElementById('carouselSlides').style.transform = `translateX(-${currentSlide * 100}%)`;
-    }
-
-    setInterval(() => moveSlide(1), 6000);
-
-    /* CRONÔMETRO POMODORO */
-    let timerInterval = null;
-    let secondsLeft = 25 * 60;
-    let isRunning = false;
-    let currentMode = 'focus';
-
-    function updateTimerDisplay() {
-      const mins = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
-      const secs = (secondsLeft % 60).toString().padStart(2, '0');
-      document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
-    }
-
-    function setTimerMode(mode) {
-      currentMode = mode;
-      document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
-      
-      if(mode === 'focus') {
-        secondsLeft = 25 * 60;
-        document.getElementById('modeFocus').classList.add('active');
-      } else if(mode === 'short') {
-        secondsLeft = 5 * 60;
-        document.getElementById('modeShort').classList.add('active');
-      } else if(mode === 'long') {
-        secondsLeft = 15 * 60;
-        document.getElementById('modeLong').classList.add('active');
-      }
-
-      if(isRunning) toggleTimer();
-      updateTimerDisplay();
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById('btnStart');
-      if (isRunning) {
-        clearInterval(timerInterval);
-        isRunning = false;
-        btn.innerHTML = '<i class="fa-solid fa-play"></i> Continuar';
-      } else {
-        isRunning = true;
-        btn.innerHTML = '<i class="fa-solid fa-pause"></i> Pausar';
-        timerInterval = setInterval(() => {
-          if (secondsLeft > 0) {
-            secondsLeft--;
-            updateTimerDisplay();
-          } else {
-            clearInterval(timerInterval);
-            isRunning = false;
-            alert('Ciclo concluído! Aproveite a sua pausa.');
-            btn.innerHTML = '<i class="fa-solid fa-play"></i> Iniciar';
-          }
-        }, 1000);
-      }
-    }
-
-    function resetTimer() {
-      clearInterval(timerInterval);
-      isRunning = false;
-      document.getElementById('btnStart').innerHTML = '<i class="fa-solid fa-play"></i> Iniciar';
-      setTimerMode(currentMode);
-    }
-
-    /* PLANO DE ESTUDOS */
-    function gerarPlano() {
-      const periodo = document.getElementById('periodoEcolar').value;
-      const horas = document.getElementById('tempoLivre').value;
-      const res = document.getElementById('planResult');
-      const content = document.getElementById('planContent');
-
-      let html = '';
-
-      if (periodo === 'manha') {
-        html += `<div class="schedule-item"><span><strong>14:00 - 14:50:</strong> Revisão dos conteúdos das aulas da manhã</span></div>`;
-        if (horas >= 2) {
-          html += `<div class="schedule-item"><span><strong>15:00 - 15:50:</strong> Resolução de exercícios e lição de casa</span></div>`;
+    <!-- INTERATIVIDADE JS -->
+    <script>
+        // Sincronizador de texto da respiração (4s Inspire, 4s Segure, 6s Expire)
+        const breathText = document.getElementById('breathText');
+        function updateBreathPhase() {
+            breathText.textContent = "INSPIRE...";
+            setTimeout(() => {
+                breathText.textContent = "SEGURE...";
+            }, 4000);
+            setTimeout(() => {
+                breathText.textContent = "EXPIRE...";
+            }, 8000);
         }
-      } else if (periodo === 'tarde') {
-        html += `<div class="schedule-item"><span><strong>09:00 - 09:50:</strong> Leitura e resumos antes do período escolar</span></div>`;
-        if (horas >= 2) {
-          html += `<div class="schedule-item"><span><strong>10:00 - 10:50:</strong> Prática com questões e pesquisas</span></div>`;
+        updateBreathPhase();
+        setInterval(updateBreathPhase, 14000);
+
+        // Adicionar mensagens no mural dinamicamente
+        const muralForm = document.getElementById('muralForm');
+        const muralInput = document.getElementById('muralMsg');
+        const muralList = document.getElementById('muralList');
+
+        muralForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = muralInput.value.trim();
+            if(text) {
+                const newItem = document.createElement('div');
+                newItem.className = 'mural-item';
+                newItem.textContent = `"${text}" — Aluno VG`;
+                muralList.prepend(newItem);
+                muralInput.value = '';
+            }
+        });
+
+        // Alerta educativo para técnica 5-4-3-2-1
+        function mostrarTecnica54321() {
+            alert(
+                "🧘 Técnica Grounding 5-4-3-2-1:\n\n" +
+                "Olhe ao seu redor e identifique:\n" +
+                "5 - Coisas que você pode VER\n" +
+                "4 - Coisas que você pode TOCAR\n" +
+                "3 - Sons que você pode OUVIR\n" +
+                "2 - Cheiros que você pode SENTIR\n" +
+                "1 - Algo bom sobre VOCÊ!"
+            );
         }
-      } else {
-        html += `<div class="schedule-item"><span><strong>14:00 - 15:00:</strong> Bloco de estudos concentrado no período da tarde</span></div>`;
-      }
-
-      html += `<div class="schedule-item"><span><strong>Recomendação:</strong> Combine 25 minutos de estudo com os fundos sonoros para potencializar sua retenção de conteúdo!</span></div>`;
-
-      content.innerHTML = html;
-      res.classList.add('active');
-    }
-
-    /* GERADOR DE ÁUDIO AMBIENTE */
-    let audioCtx = null;
-    let activeNodes = {};
-
-    function getAudioContext() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      return audioCtx;
-    }
-
-    function toggleSound(type) {
-      const card = document.getElementById(`sound-${type}`);
-      const ctx = getAudioContext();
-
-      if (activeNodes[type]) {
-        activeNodes[type].stop();
-        delete activeNodes[type];
-        card.classList.remove('playing');
-      } else {
-        const bufferSize = ctx.sampleRate * 2;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-
-        for (let i = 0; i < bufferSize; i++) {
-          if (type === 'white') {
-            data[i] = Math.random() * 2 - 1;
-          } else if (type === 'rain') {
-            data[i] = (Math.random() * 2 - 1) * 0.4;
-          } else if (type === 'fire') {
-            data[i] = (Math.random() * 2 - 1) * (Math.random() > 0.98 ? 0.8 : 0.15);
-          } else if (type === 'waves') {
-            data[i] = Math.sin(i / 100) * (Math.random() * 0.2);
-          }
-        }
-
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        noise.loop = true;
-
-        const filter = ctx.createBiquadFilter();
-        filter.type = type === 'white' ? 'allpass' : 'lowpass';
-        filter.frequency.value = type === 'rain' ? 800 : type === 'fire' ? 1200 : 400;
-
-        const gain = ctx.createGain();
-        gain.gain.value = 0.15;
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-
-        noise.start();
-        activeNodes[type] = noise;
-        card.classList.add('playing');
-      }
-    }
-  </script>
+    </script>
 </body>
 </html>
