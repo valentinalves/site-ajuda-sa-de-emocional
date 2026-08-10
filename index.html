@@ -1,153 +1,333 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Acolher - Apoio ao Estudante</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Ícones via Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
+/* =========================================================
+   PORTAL ACOLHER — JAVASCRIPT
+   ========================================================= */
 
-    <!-- Barra de Acessibilidade -->
-    <aside class="accessibility-bar" aria-label="Ferramentas de Acessibilidade">
-        <button id="btn-contrast" aria-label="Alternar Alto Contraste"><i class="fa-solid fa-circle-half-stroke"></i> Alto Contraste</button>
-        <button id="btn-font-increase" aria-label="Aumentar fonte"><i class="fa-solid fa-font"></i> A+</button>
-        <button id="btn-font-decrease" aria-label="Diminuir fonte"><i class="fa-solid fa-font"></i> A-</button>
-    </aside>
 
-    <!-- Cabeçalho e Navegação -->
-    <header class="main-header">
-        <div class="container header-content">
-            <div class="logo-container">
-                <i class="fa-solid fa-heart-pulse logo-icon"></i>
-                <h1>Portal Acolher</h1>
+/* =========================================================
+   QUIZ INTERATIVO
+   ========================================================= */
+
+const quizQuestions = [
+    {
+        question: "O que pode ser um sinal de que uma pessoa precisa conversar com alguém?",
+        options: [
+            "Sentir tristeza ou ansiedade com frequência e intensidade",
+            "Gostar de passar algum tempo sozinha",
+            "Ter um dia ruim ocasionalmente",
+            "Preferir estudar em silêncio"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "Ao perceber que um colega está sofrendo bullying, qual atitude é mais adequada?",
+        options: [
+            "Ignorar para não se envolver",
+            "Compartilhar o ocorrido nas redes sociais",
+            "Procurar um adulto de confiança e oferecer apoio ao colega",
+            "Fazer piadas para tentar melhorar o clima"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "Qual dessas atitudes contribui para cuidar da saúde mental?",
+        options: [
+            "Guardar todos os problemas para si",
+            "Conversar com pessoas de confiança quando necessário",
+            "Evitar qualquer contato com outras pessoas",
+            "Ignorar sentimentos difíceis"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "O que devemos fazer ao receber uma mensagem ofensiva na internet?",
+        options: [
+            "Responder com outra ofensa",
+            "Compartilhar a mensagem com outras pessoas",
+            "Guardar provas, bloquear o agressor e procurar ajuda",
+            "Criar uma conta falsa para se vingar"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "Quando alguém precisa de apoio emocional, pedir ajuda significa:",
+        options: [
+            "Que a pessoa é fraca",
+            "Que ela não consegue resolver nada sozinha",
+            "Que ela está exagerando",
+            "Que ela reconhece que precisa de apoio e está buscando uma solução"
+        ],
+        correct: 3
+    }
+];
+
+
+/* Elementos do HTML */
+
+const quizContainer = document.getElementById("quiz-container");
+const btnSubmitQuiz = document.getElementById("btn-submit-quiz");
+const btnResetQuiz = document.getElementById("btn-reset-quiz");
+const quizResult = document.getElementById("quiz-result");
+
+
+/* =========================================================
+   GERAR AS PERGUNTAS
+   ========================================================= */
+
+function loadQuiz() {
+
+    quizContainer.innerHTML = "";
+
+    quizQuestions.forEach((item, questionIndex) => {
+
+        const questionBox = document.createElement("div");
+
+        questionBox.classList.add("quiz-question");
+
+        const questionTitle = document.createElement("h3");
+
+        questionTitle.textContent =
+            `${questionIndex + 1}. ${item.question}`;
+
+        questionBox.appendChild(questionTitle);
+
+
+        item.options.forEach((option, optionIndex) => {
+
+            const label = document.createElement("label");
+
+            const input = document.createElement("input");
+
+            input.type = "radio";
+
+            input.name = `question-${questionIndex}`;
+
+            input.value = optionIndex;
+
+            input.id = `question-${questionIndex}-option-${optionIndex}`;
+
+
+            const text = document.createTextNode(` ${option}`);
+
+
+            label.setAttribute(
+                "for",
+                `question-${questionIndex}-option-${optionIndex}`
+            );
+
+            label.appendChild(input);
+            label.appendChild(text);
+
+            questionBox.appendChild(label);
+        });
+
+
+        quizContainer.appendChild(questionBox);
+    });
+
+
+    /* Restaurar botões */
+
+    btnSubmitQuiz.classList.remove("hidden");
+    btnResetQuiz.classList.add("hidden");
+
+    quizResult.classList.add("hidden");
+
+    quizResult.innerHTML = "";
+}
+
+
+/* =========================================================
+   FINALIZAR QUIZ
+   ========================================================= */
+
+function finishQuiz() {
+
+    let score = 0;
+    let unanswered = 0;
+
+
+    quizQuestions.forEach((question, questionIndex) => {
+
+        const selectedAnswer = document.querySelector(
+            `input[name="question-${questionIndex}"]:checked`
+        );
+
+
+        if (!selectedAnswer) {
+
+            unanswered++;
+
+            return;
+        }
+
+
+        const answer = Number(selectedAnswer.value);
+
+
+        if (answer === question.correct) {
+            score++;
+        }
+    });
+
+
+    /* Impede finalizar sem responder tudo */
+
+    if (unanswered > 0) {
+
+        quizResult.classList.remove("hidden");
+
+        quizResult.innerHTML = `
+            <strong>Quase lá! 🌱</strong>
+            <p>
+                Você ainda precisa responder
+                <strong>${unanswered}</strong>
+                ${unanswered === 1 ? "pergunta." : "perguntas."}
+            </p>
+        `;
+
+        quizResult.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        return;
+    }
+
+
+    /* Mostrar resultado */
+
+    showQuizResult(score);
+
+
+    /* Desabilitar respostas */
+
+    const inputs = quizContainer.querySelectorAll("input");
+
+    inputs.forEach(input => {
+        input.disabled = true;
+    });
+
+
+    /* Trocar botões */
+
+    btnSubmitQuiz.classList.add("hidden");
+    btnResetQuiz.classList.remove("hidden");
+
+
+    quizResult.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+
+/* =========================================================
+   RESULTADO
+   ========================================================= */
+
+function showQuizResult(score) {
+
+    let title;
+    let message;
+    let icon;
+
+
+    if (score === 5) {
+
+        icon = "🌟";
+        title = "Excelente resultado!";
+        message =
+            "Você demonstrou compreender muito bem a importância do respeito, da empatia e do cuidado com a saúde mental.";
+
+    } else if (score >= 3) {
+
+        icon = "🌿";
+        title = "Muito bem!";
+        message =
+            "Você mostrou um bom conhecimento sobre situações relacionadas ao bem-estar, ao respeito e à busca por ajuda.";
+
+    } else if (score >= 1) {
+
+        icon = "💚";
+        title = "Continue aprendendo!";
+        message =
+            "O quiz é uma oportunidade para refletir. Procure conhecer mais sobre saúde mental, empatia e formas de buscar ajuda.";
+
+    } else {
+
+        icon = "🌱";
+        title = "Que tal tentar novamente?";
+        message =
+            "Não se preocupe com a pontuação. O mais importante é aprender e refletir sobre como podemos cuidar melhor de nós mesmos e das outras pessoas.";
+    }
+
+
+    const percentage = Math.round(
+        (score / quizQuestions.length) * 100
+    );
+
+
+    quizResult.innerHTML = `
+        <div class="result-content">
+
+            <div style="font-size: 2.2rem; margin-bottom: 8px;">
+                ${icon}
             </div>
-            <nav class="navbar" aria-label="Navegação principal">
-                <ul>
-                    <li><a href="#inicio"><i class="fa-solid fa-house"></i> Início</a></li>
-                    <li><a href="#escuta"><i class="fa-solid fa-comments"></i> Portal de Escuta</a></li>
-                    <li><a href="#quiz"><i class="fa-solid fa-brain"></i> Quiz Interativo</a></li>
-                    <li><a href="#referencias"><i class="fa-solid fa-book-bookmark"></i> Referências</a></li>
-                </ul>
-            </nav>
+
+            <h3>${title}</h3>
+
+            <p>
+                Você acertou
+                <strong>${score} de ${quizQuestions.length}</strong>
+                perguntas.
+            </p>
+
+            <p>
+                Aproveitamento:
+                <strong>${percentage}%</strong>
+            </p>
+
+            <p>
+                ${message}
+            </p>
+
         </div>
-    </header>
+    `;
 
-    <main class="container">
-        <!-- 1. Página Inicial / Banner -->
-        <section id="inicio" class="section hero-section">
-            <div class="hero-content card-acolhedor">
-                <h2>Cuidar da mente é um ato de coragem</h2>
-                <p class="welcome-msg">
-                    Bem-vindo ao Portal de Apoio ao Estudante. Aqui você encontrará informações, orientações e apoio sobre situações vivenciadas no ambiente escolar e emocional. Respire fundo: você está em um lugar seguro.
-                </p>
-                <a href="#escuta" class="btn-primary"><i class="fa-solid fa-heart"></i> Precisa desabafar? Clique aqui</a>
-            </div>
-            <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Estudantes se apoiando ao ar livre">
-            </div>
-        </section>
+    quizResult.classList.remove("hidden");
+}
 
-        <!-- Informações e Orientação -->
-        <section class="section info-cards">
-            <h3>Como identificar se você precisa de ajuda?</h3>
-            <div class="cards-grid">
-                <article class="card-acolhedor">
-                    <i class="fa-solid fa-cloud-rain card-icon"></i>
-                    <h4>Sentimentos Frequentes</h4>
-                    <p>Tristeza persistente, ansiedade intensa ou sensação constante de exaustão não devem ser ignoradas.</p>
-                </article>
-                <article class="card-acolhedor">
-                    <i class="fa-solid fa-user-group card-icon"></i>
-                    <h4>Onde Buscar Ajuda</h4>
-                    <p>Procure professores, a equipe pedagógica, a direção escolar, seus familiares ou um adulto de confiança.</p>
-                </article>
-                <article class="card-acolhedor">
-                    <i class="fa-solid fa-phone-volume card-icon"></i>
-                    <h4>Apoio Externo</h4>
-                    <p>O <strong>CVV (Centro de Valorização da Vida)</strong> atende gratuitamente pelo número <strong>188</strong> a qualquer hora.</p>
-                </article>
-            </div>
-        </section>
 
-        <hr class="divider">
+/* =========================================================
+   TENTAR NOVAMENTE
+   ========================================================= */
 
-        <!-- 2. Portal de Escuta -->
-        <section id="escuta" class="section">
-            <div class="card-acolhedor">
-                <h2><i class="fa-solid fa-comments"></i> Portal de Escuta</h2>
-                <p>Este é um espaço seguro para você expressar o que está sentindo. O formulário abaixo é <strong>simulado</strong>: suas palavras não serão salvas em nenhum lugar.</p>
-                
-                <form id="listening-form" class="form-container">
-                    <label for="user-message">Espaço para desabafo:</label>
-                    <textarea id="user-message" rows="5" placeholder="Escreva aqui como tem se sentido..." required></textarea>
-                    <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Compartilhar meu desabafo</button>
-                </form>
+function resetQuiz() {
 
-                <div id="feedback-message" class="feedback-box hidden" aria-live="polite"></div>
+    loadQuiz();
 
-                <div class="motivational-quotes">
-                    <h3><i class="fa-solid fa-star"></i> Lembre-se sempre:</h3>
-                    <blockquote>"Pedir ajuda não é sinal de fraqueza, mas sim o primeiro passo para ficar bem."</blockquote>
-                </div>
-            </div>
-        </section>
+    quizContainer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
 
-        <hr class="divider">
 
-        <!-- 3. Quiz Interativo -->
-        <section id="quiz" class="section">
-            <div class="quiz-wrapper card-acolhedor">
-                <h2><i class="fa-solid fa-brain"></i> Quiz: Teste seus Conhecimentos</h2>
-                <p class="quiz-intro">Responda às 5 perguntas abaixo para refletir sobre situações do dia a dia na escola e na internet.</p>
+/* =========================================================
+   EVENTOS
+   ========================================================= */
 
-                <form id="quiz-form">
-                    <div id="quiz-container" class="quiz-container">
-                        <!-- Gerado via JS -->
-                    </div>
+btnSubmitQuiz.addEventListener("click", finishQuiz);
 
-                    <div class="quiz-actions">
-                        <button type="button" id="btn-submit-quiz" class="btn-primary">
-                            <i class="fa-solid fa-check-double"></i> Finalizar Quiz e Ver Resultado
-                        </button>
-                        <button type="button" id="btn-reset-quiz" class="btn-secondary hidden">
-                            <i class="fa-solid fa-rotate-right"></i> Tentar Novamente
-                        </button>
-                    </div>
-                </form>
+btnResetQuiz.addEventListener("click", resetQuiz);
 
-                <div id="quiz-result" class="quiz-result-box hidden" aria-live="polite"></div>
-            </div>
-        </section>
 
-        <hr class="divider">
+/* =========================================================
+   INICIAR QUIZ
+   ========================================================= */
 
-        <!-- 4. Página de Referências -->
-        <section id="referencias" class="section">
-            <div class="card-acolhedor">
-                <h2><i class="fa-solid fa-book-bookmark"></i> Referências e Fontes Confiáveis</h2>
-                <p>As informações deste portal foram baseadas em materiais e orientações oficiais de saúde e educação:</p>
-                <ul class="references-list">
-                    <li><a href="https://www.gov.br/saude/pt-br" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ministério da Saúde - Saúde Mental</a></li>
-                    <li><a href="https://cvv.org.br/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> CVV - Centro de Valorização da Vida (Ligue 188)</a></li>
-                    <li><a href="https://www.unicef.org/brazil/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> UNICEF Brasil - Saúde Mental dos Adolescentes</a></li>
-                    <li><a href="https://www.saude.pr.gov.br/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Secretaria de Estado da Saúde</a></li>
-                </ul>
-            </div>
-        </section>
-    </main>
-
-    <!-- Botão Voltar ao Topo -->
-    <button id="btn-top" aria-label="Voltar ao topo da página"><i class="fa-solid fa-arrow-up"></i></button>
-
-    <!-- Rodapé -->
-    <footer class="main-footer">
-        <p>&copy; 2026 Portal de Apoio ao Estudante | Projeto Acadêmico Individual</p>
-        <p>Incentivando o respeito, a empatia e o acolhimento na escola.</p>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+loadQuiz();
