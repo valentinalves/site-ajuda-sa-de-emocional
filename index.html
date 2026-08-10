@@ -7,16 +7,16 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --secondary: #0d9488;
-      --accent: #f59e0b;
-      --bg-color: #f8fafc;
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-light: #22c55e;
+      --bg-light: #f0fdf4;
       --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
+      --text-main: #14532d;
+      --text-muted: #4b5563;
+      --accent: #eab308;
       --radius: 16px;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      --shadow: 0 10px 25px -5px rgba(21, 128, 61, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
     }
 
     * {
@@ -27,22 +27,22 @@
     }
 
     body {
-      background-color: var(--bg-color);
+      background-color: var(--bg-light);
       color: var(--text-main);
       display: flex;
       flex-direction: column;
       min-height: 100vh;
     }
 
-    /* --- NAVEGAÇÃO SUPERIOR --- */
+    /* --- TOPO E NAVEGAÇÃO --- */
     header {
-      background: linear-gradient(135deg, var(--primary), #1e1b4b);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: white;
       padding: 1rem 2rem;
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .nav-container {
@@ -90,12 +90,12 @@
     }
 
     nav a:hover, nav a.active {
-      background-color: rgba(255, 255, 255, 0.2);
+      background-color: rgba(255, 255, 255, 0.25);
       color: #ffffff;
       transform: translateY(-2px);
     }
 
-    /* --- ÁREA DE CONTEÚDO (SPA) --- */
+    /* --- CONTEÚDO (SPA) --- */
     main {
       max-width: 1100px;
       margin: 2rem auto;
@@ -126,7 +126,7 @@
       box-shadow: var(--shadow);
       margin-bottom: 2.5rem;
       max-height: 420px;
-      background-color: #000;
+      background-color: #052e16;
     }
 
     .carousel-slides {
@@ -154,7 +154,7 @@
       right: 2rem;
       color: white;
       text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(21, 128, 61, 0.65);
       backdrop-filter: blur(4px);
       padding: 1.2rem;
       border-radius: 12px;
@@ -183,21 +183,21 @@
     }
 
     .carousel-btn:hover {
-      background: rgba(255, 255, 255, 0.8);
-      color: var(--primary);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--primary-dark);
     }
 
     .carousel-btn.prev { left: 1rem; }
     .carousel-btn.next { right: 1rem; }
 
-    /* --- CARDS E SÇÕES --- */
+    /* --- TÍTULOS E CARDS --- */
     .section-header {
       text-align: center;
       margin-bottom: 2rem;
     }
 
     .section-header h2 {
-      color: var(--primary);
+      color: var(--primary-dark);
       font-size: 2rem;
       margin-bottom: 0.5rem;
     }
@@ -218,7 +218,7 @@
       border-radius: var(--radius);
       padding: 1.8rem;
       box-shadow: var(--shadow);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #dcfce7;
       transition: transform 0.3s ease;
       position: relative;
     }
@@ -229,13 +229,13 @@
 
     .verse-card {
       background: linear-gradient(135deg, #ffffff, #f0fdf4);
-      border-left: 5px solid var(--secondary);
+      border-left: 5px solid var(--primary);
     }
 
     .verse-card i.quote-icon {
       font-size: 2rem;
-      color: var(--secondary);
-      opacity: 0.3;
+      color: var(--primary);
+      opacity: 0.2;
       position: absolute;
       top: 1.2rem;
       right: 1.2rem;
@@ -243,7 +243,7 @@
 
     .verse-title {
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-dark);
       margin-bottom: 0.8rem;
       display: flex;
       align-items: center;
@@ -259,19 +259,19 @@
 
     .verse-ref {
       font-weight: 600;
-      color: var(--secondary);
+      color: var(--primary);
       text-align: right;
       font-size: 0.9rem;
     }
 
-    /* --- PÁGINA REDE DE APOIO --- */
+    /* --- REDE DE APOIO --- */
     .support-group {
       margin-bottom: 2rem;
     }
 
     .support-group h3 {
-      color: var(--primary);
-      border-bottom: 2px solid #e2e8f0;
+      color: var(--primary-dark);
+      border-bottom: 2px solid #bbf7d0;
       padding-bottom: 0.5rem;
       margin-bottom: 1.2rem;
       display: flex;
@@ -287,14 +287,14 @@
       padding: 1.2rem;
       border-radius: 12px;
       box-shadow: var(--shadow);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #dcfce7;
     }
 
     .person-avatar {
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background: var(--primary-light);
+      background: var(--primary);
       color: white;
       display: flex;
       align-items: center;
@@ -303,7 +303,7 @@
     }
 
     .person-info h4 {
-      color: var(--text-main);
+      color: var(--primary-dark);
       font-size: 1.1rem;
     }
 
@@ -313,8 +313,8 @@
     }
 
     .banner-support {
-      background: linear-gradient(135deg, #eff6ff, #dbeafe);
-      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+      border: 1px solid #bbf7d0;
       border-radius: var(--radius);
       padding: 1.8rem;
       margin-top: 2rem;
@@ -322,11 +322,11 @@
     }
 
     .banner-support h3 {
-      color: var(--primary);
+      color: var(--primary-dark);
       margin-bottom: 0.8rem;
     }
 
-    /* --- PÁGINA POMODORO --- */
+    /* --- POMODORO --- */
     .pomodoro-box {
       background: var(--card-bg);
       max-width: 500px;
@@ -334,13 +334,14 @@
       padding: 2.5rem;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
+      border: 1px solid #bbf7d0;
       text-align: center;
     }
 
     .timer-display {
       font-size: 4.5rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--primary-dark);
       margin: 1.5rem 0;
       font-family: monospace;
     }
@@ -354,7 +355,7 @@
 
     .mode-btn {
       padding: 0.5rem 1rem;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #bbf7d0;
       border-radius: 20px;
       background: transparent;
       cursor: pointer;
@@ -394,24 +395,25 @@
     }
 
     .btn-primary:hover {
-      background: #1d4ed8;
+      background: var(--primary-dark);
     }
 
     .btn-secondary {
       background: #e2e8f0;
-      color: var(--text-main);
+      color: #334155;
     }
 
     .btn-secondary:hover {
       background: #cbd5e1;
     }
 
-    /* --- PÁGINA PLANO DE ESTUDOS --- */
+    /* --- PLANO DE ESTUDOS --- */
     .routine-form {
       background: var(--card-bg);
       padding: 2rem;
       border-radius: var(--radius);
       box-shadow: var(--shadow);
+      border: 1px solid #bbf7d0;
       margin-bottom: 2rem;
     }
 
@@ -423,15 +425,16 @@
       display: block;
       font-weight: 600;
       margin-bottom: 0.5rem;
-      color: var(--text-main);
+      color: var(--primary-dark);
     }
 
     .form-group select, .form-group textarea {
       width: 100%;
       padding: 0.8rem;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #bbf7d0;
       border-radius: 8px;
       font-size: 0.95rem;
+      outline-color: var(--primary);
     }
 
     .plan-result {
@@ -448,7 +451,7 @@
     }
 
     .plan-result h3 {
-      color: var(--secondary);
+      color: var(--primary-dark);
       margin-bottom: 1rem;
     }
 
@@ -456,10 +459,10 @@
       display: flex;
       justify-content: space-between;
       padding: 0.8rem 0;
-      border-bottom: 1px dashed #cbd5e1;
+      border-bottom: 1px dashed #bbf7d0;
     }
 
-    /* --- PÁGINA FUNDOS SONOROS --- */
+    /* --- FUNDOS SONOROS --- */
     .sound-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -472,19 +475,19 @@
       border-radius: var(--radius);
       text-align: center;
       box-shadow: var(--shadow);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #dcfce7;
       cursor: pointer;
       transition: all 0.3s;
     }
 
     .sound-card:hover {
-      border-color: var(--primary-light);
+      border-color: var(--primary);
     }
 
     .sound-card.playing {
-      background: #eff6ff;
-      border-color: var(--primary-light);
-      box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+      background: #dcfce7;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
     }
 
     .sound-icon {
@@ -495,8 +498,8 @@
 
     /* --- RODAPÉ --- */
     footer {
-      background: #0f172a;
-      color: #94a3b8;
+      background: #052e16;
+      color: #86efac;
       text-align: center;
       padding: 1.5rem;
       margin-top: auto;
@@ -504,24 +507,24 @@
     }
 
     footer span {
-      color: #f1f5f9;
+      color: #ffffff;
       font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-  <!-- NAVEGAÇÃO -->
+  <!-- NAVEGAÇÃO SUPERIOR -->
   <header>
     <div class="nav-container">
       <div class="logo">
-        <i class="fa-solid fa-hands-holding-child"></i>
+        <i class="fa-solid fa-leaf"></i>
         <span>Espaço Conecta Visconde</span>
       </div>
       <nav>
         <ul>
           <li><a class="nav-link active" onclick="switchPage('home')"><i class="fa-solid fa-house"></i> Início</a></li>
-          <li><a class="nav-link" onclick="switchPage('apoio')"><i class="fa-solid fa-users-gear"></i> Rede de Apoio</a></li>
+          <li><a class="nav-link" onclick="switchPage('apoio')"><i class="fa-solid fa-hand-holding-heart"></i> Rede de Apoio</a></li>
           <li><a class="nav-link" onclick="switchPage('pomodoro')"><i class="fa-solid fa-clock"></i> Técnica Pomodoro</a></li>
           <li><a class="nav-link" onclick="switchPage('plano')"><i class="fa-solid fa-calendar-check"></i> Plano de Estudos</a></li>
           <li><a class="nav-link" onclick="switchPage('sons')"><i class="fa-solid fa-headphones"></i> Fundos Sonoros</a></li>
@@ -531,30 +534,29 @@
   </header>
 
   <main>
-    <!-- 1. PÁGINA INICIAL (HOME) -->
+    <!-- 1. PÁGINA INICIAL -->
     <section id="home" class="page-section active">
-      <!-- Carrossel do Colégio Visconde -->
       <div class="carousel-container">
         <div class="carousel-slides" id="carouselSlides">
           <div class="slide">
-            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop" alt="Colégio Visconde de Guarapuava - Entrada">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop" alt="Colégio Visconde">
             <div class="slide-caption">
               <h3>Colégio Estadual Visconde de Guarapuava</h3>
-              <p>Tradição, acolhimento e compromisso com o futuro de nossos estudantes.</p>
+              <p>Tradição, acolhimento e dedicação ao seu crescimento acadêmico e pessoal.</p>
             </div>
           </div>
           <div class="slide">
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="Ambiente Escolar Acolhedor">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="Espaço Escolar">
             <div class="slide-caption">
-              <h3>Um Lugar de Acolhimento e Crescimento</h3>
-              <p>Aqui você não está sozinho. Temos uma equipe de braços abertos para te ouvir.</p>
+              <h3>Um Espaço de Acolhimento</h3>
+              <p>Você não precisa carregar o peso do mundo sozinho. Estamos aqui com você!</p>
             </div>
           </div>
           <div class="slide">
-            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=1200&auto=format&fit=crop" alt="Espaço de Estudos">
+            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=1200&auto=format&fit=crop" alt="Estudantes em Atividade">
             <div class="slide-caption">
-              <h3>Construindo Caminhos para o Sucesso</h3>
-              <p>Desenvolva seu potencial com ferramentas de estudos e apoio emocional diário.</p>
+              <h3>Seu Futuro Começa Aqui</h3>
+              <p>Organize seus estudos, cuide da sua mente e fortaleça o seu coração.</p>
             </div>
           </div>
         </div>
@@ -563,11 +565,10 @@
       </div>
 
       <div class="section-header">
-        <h2>Você Nunca Está Sozinho! ❤️</h2>
-        <p>Independentemente do desafio ou momento que você esteja enfrentando, lembre-se: há sempre um Deus de amor te esperando de braços abertos.</p>
+        <h2>Você Nunca Está Sozinho! 💚</h2>
+        <p>Independente do momento ou desafio que esteja enfrentando, lembre-se: há sempre um Pai amado esperando por você de braços abertos.</p>
       </div>
 
-      <!-- Grid de Versículos e Frases Motivacionais -->
       <div class="cards-grid">
         <div class="card verse-card">
           <i class="fa-solid fa-quote-right quote-icon"></i>
@@ -581,7 +582,7 @@
         <div class="card verse-card">
           <i class="fa-solid fa-quote-right quote-icon"></i>
           <div class="verse-title">
-            <i class="fa-solid fa-shield-halved"></i> Não Temas, Ele Está Contigo
+            <i class="fa-solid fa-shield-halved"></i> Força nas Dificuldades
           </div>
           <p class="verse-text">"Por isso não tema, pois estou com você; não se aproxime com medo, pois sou o seu Deus. Eu o fortalecerei e o ajudarei; eu o segurarei com a minha mão direita vitoriosa."</p>
           <p class="verse-ref">Isaías 41:10</p>
@@ -590,7 +591,7 @@
         <div class="card verse-card">
           <i class="fa-solid fa-quote-right quote-icon"></i>
           <div class="verse-title">
-            <i class="fa-solid fa-hands-holding"></i> Descanso para a Sua Alma
+            <i class="fa-solid fa-hands-holding"></i> Acolhimento e Descanso
           </div>
           <p class="verse-text">"Venham a mim, todos os que estão cansados e sobrecarregados, e eu darei descanso a vocês."</p>
           <p class="verse-ref">Mateus 11:28</p>
@@ -599,7 +600,7 @@
         <div class="card verse-card">
           <i class="fa-solid fa-quote-right quote-icon"></i>
           <div class="verse-title">
-            <i class="fa-solid fa-compass"></i> Um Futuro Cheio de Esperança
+            <i class="fa-solid fa-compass"></i> Um Plano de Esperança
           </div>
           <p class="verse-text">"Porque sou eu que conheço os planos que tenho para vocês', diz o Senhor, 'planos de fazê-los prosperar e não de causar dano, planos de dar a vocês esperança e um futuro.'"</p>
           <p class="verse-ref">Jeremias 29:11</p>
@@ -610,15 +611,15 @@
     <!-- 2. PÁGINA REDE DE APOIO -->
     <section id="apoio" class="page-section">
       <div class="section-header">
-        <h2>Sua Rede de Apoio no Visconde</h2>
-        <p>Precisa de uma conversa, conselho ou ajuda com os estudos e a rotina? Nossos profissionais estão à disposição!</p>
+        <h2>Sua Rede de Apoio no Colégio</h2>
+        <p>Estes são ótimos profissionais prontos para te escutar, aconselhar e orientar sempre que precisar de ajuda!</p>
       </div>
 
       <div class="support-group">
         <h3><i class="fa-solid fa-user-tie"></i> Direção</h3>
         <div class="cards-grid">
           <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-user-nurse"></i></div>
+            <div class="person-avatar"><i class="fa-solid fa-user-shield"></i></div>
             <div class="person-info">
               <h4>Néia</h4>
               <p>Diretora</p>
@@ -635,7 +636,7 @@
       </div>
 
       <div class="support-group">
-        <h3><i class="fa-solid fa-graduation-cap"></i> Equipe Pedagógica</h3>
+        <h3><i class="fa-solid fa-graduation-cap"></i> Pedagogos</h3>
         <div class="cards-grid">
           <div class="person-card">
             <div class="person-avatar"><i class="fa-solid fa-user-graduate"></i></div>
@@ -645,14 +646,14 @@
             </div>
           </div>
           <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+            <div class="person-avatar"><i class="fa-solid fa-user"></i></div>
             <div class="person-info">
               <h4>Giesi</h4>
               <p>Pedagogo</p>
             </div>
           </div>
           <div class="person-card">
-            <div class="person-avatar"><i class="fa-solid fa-user-ninja"></i></div>
+            <div class="person-avatar"><i class="fa-solid fa-user-gear"></i></div>
             <div class="person-info">
               <h4>Reni</h4>
               <p>Pedagoga</p>
@@ -668,30 +669,30 @@
             <div class="person-avatar"><i class="fa-solid fa-book-open"></i></div>
             <div class="person-info">
               <h4>Prof. Johann</h4>
-              <p>Docente</p>
+              <p>Professor</p>
             </div>
           </div>
           <div class="person-card">
             <div class="person-avatar"><i class="fa-solid fa-book-bookmark"></i></div>
             <div class="person-info">
               <h4>Prof. Marianna</h4>
-              <p>Docente</p>
+              <p>Professora</p>
             </div>
           </div>
         </div>
       </div>
 
       <div class="banner-support">
-        <h3>🌟 Excelência e Acolhimento</h3>
-        <p>Estes são <strong>ótimos profissionais</strong> prontos para te ouvir. Se você está passando por um momento difícil, precisa de uma orientação nos estudos ou de um bom conselho, não hesite em procurá-los!</p>
+        <h3>🌟 Lembre-se: Você tem a quem recorrer!</h3>
+        <p>Se você precisa de ajuda com matérias, questões pessoais ou um conselho amigo, procure qualquer um de nossos diretores, pedagogos ou professores. São profissionais incríveis preparados para te apoiar!</p>
       </div>
     </section>
 
-    <!-- 3. PÁGINA TÉCNICA POMODORO -->
+    <!-- 3. PÁGINA POMODORO -->
     <section id="pomodoro" class="page-section">
       <div class="section-header">
         <h2>Técnica Pomodoro</h2>
-        <p>Estude com foco total em blocos de tempo e faça pausas regulares para manter o cérebro descansado.</p>
+        <p>Divida seu estudo em blocos focados e pausas estratégicas para aumentar o aprendizado sem cansar a mente.</p>
       </div>
 
       <div class="pomodoro-box">
@@ -713,13 +714,13 @@
     <!-- 4. PÁGINA PLANO DE ESTUDOS -->
     <section id="plano" class="page-section">
       <div class="section-header">
-        <h2>Montar Plano de Estudos Personalizado</h2>
-        <p>Informe sua rotina diária e receba uma sugestão adaptada ao seu tempo disponível.</p>
+        <h2>Sugestão de Plano de Estudos</h2>
+        <p>Preencha os detalhes da sua rotina diária para criar um cronograma adaptado às suas necessidades.</p>
       </div>
 
       <div class="routine-form">
         <div class="form-group">
-          <label for="periodoEcolar"><i class="fa-solid fa-school"></i> Em qual período você estuda no Colégio?</label>
+          <label for="periodoEcolar"><i class="fa-solid fa-school"></i> Qual o seu período de aulas no Colégio Visconde?</label>
           <select id="periodoEcolar">
             <option value="manha">Manhã (07:30 - 12:00)</option>
             <option value="tarde">Tarde (13:00 - 17:30)</option>
@@ -728,24 +729,24 @@
         </div>
 
         <div class="form-group">
-          <label for="tempoLivre"><i class="fa-solid fa-hourglass-half"></i> Quantas horas livres você tem por dia fora da escola?</label>
+          <label for="tempoLivre"><i class="fa-solid fa-hourglass-half"></i> Quanto tempo livre você tem para estudar em casa?</label>
           <select id="tempoLivre">
-            <option value="1">1 hora por dia</option>
-            <option value="2">2 horas por dia</option>
-            <option value="3">3 ou mais horas por dia</option>
+            <option value="1">1 hora diária</option>
+            <option value="2">2 horas diárias</option>
+            <option value="3">3 ou mais horas diárias</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="descricaoRotina"><i class="fa-solid fa-pen"></i> Conte um pouco sobre suas tarefas diárias (ex: trabalho, tarefas de casa, cursos, etc.):</label>
-          <textarea id="descricaoRotina" rows="3" placeholder="Ex: Chego da escola às 12:30, almoço, ajudo em casa e tenho tempo livre no final da tarde..."></textarea>
+          <label for="descricaoRotina"><i class="fa-solid fa-pen"></i> Descreva brevemente seu dia (ex: horário que acorda, compromissos, tarefas):</label>
+          <textarea id="descricaoRotina" rows="3" placeholder="Ex: Acordo às 6h, vou para a aula, chego às 12:30h, ajudo nas tarefas de casa até às 15h..."></textarea>
         </div>
 
-        <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="gerarPlano()"><i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Meu Plano de Estudos</button>
+        <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="gerarPlano()"><i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Cronograma Recomendado</button>
       </div>
 
       <div class="plan-result" id="planResult">
-        <h3><i class="fa-solid fa-calendar-days"></i> Seu Cronograma de Estudos Recomendado</h3>
+        <h3><i class="fa-solid fa-calendar-days"></i> Seu Plano de Estudos Personalizado</h3>
         <div id="planContent"></div>
       </div>
     </section>
@@ -753,33 +754,33 @@
     <!-- 5. PÁGINA FUNDOS SONOROS -->
     <section id="sons" class="page-section">
       <div class="section-header">
-        <h2>Fundos Sonoros para Foco e Relaxamento</h2>
-        <p>Clique em um dos cards para ligar ou desligar o som ambiente enquanto realiza seus estudos.</p>
+        <h2>Fundos Sonoros para Estudos</h2>
+        <p>Escolha um dos sons abaixo para ligar/desligar enquanto foca nos conteúdos das matérias.</p>
       </div>
 
       <div class="sound-cards">
         <div class="sound-card" id="sound-white" onclick="toggleSound('white')">
           <div class="sound-icon"><i class="fa-solid fa-sliders"></i></div>
           <h3>Ruído Branco</h3>
-          <p>Bloqueia ruídos externos e melhora o foco constante.</p>
+          <p>Mascara barulhos externos e melhora a concentração.</p>
         </div>
 
         <div class="sound-card" id="sound-rain" onclick="toggleSound('rain')">
           <div class="sound-icon"><i class="fa-solid fa-cloud-showers-heavy"></i></div>
           <h3>Som de Chuva</h3>
-          <p>Suave e relaxante para leitura e memorização.</p>
+          <p>Relaxante e ideal para leitura de textos e conteúdos teóricos.</p>
         </div>
 
         <div class="sound-card" id="sound-fire" onclick="toggleSound('fire')">
           <div class="sound-icon"><i class="fa-solid fa-fire"></i></div>
           <h3>Som de Fogueira</h3>
-          <p>Aconchegante e estimulante para a concentração.</p>
+          <p>Sensação aconchegante para foco contínuo.</p>
         </div>
 
         <div class="sound-card" id="sound-waves" onclick="toggleSound('waves')">
           <div class="sound-icon"><i class="fa-solid fa-water"></i></div>
-          <h3>Ondas Suaves</h3>
-          <p>Ritmo calmo para aliviar a ansiedade e o estresse.</p>
+          <h3>Ondas do Mar</h3>
+          <p>Tranquilidade para aliviar o estresse dos estudos.</p>
         </div>
       </div>
     </section>
@@ -787,29 +788,23 @@
 
   <footer>
     <p><strong>Espaço Conecta Visconde</strong> • Colégio Estadual Visconde de Guarapuava</p>
-    <p style="margin-top: 0.3rem;">Um ambiente seguro de apoio, fé e aprendizado.</p>
+    <p style="margin-top: 0.3rem;">Construindo conexões, aprendizado e suporte diário.</p>
   </footer>
 
   <script>
-    /* --- NAVEGAÇÃO ENTRE PÁGINAS (SPA) --- */
+    /* NAVEGAÇÃO SPA */
     function switchPage(pageId) {
-      document.querySelectorAll('.page-section').forEach(section => {
-        section.classList.remove('active');
-      });
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
-      });
+      document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
 
-      const activeSection = document.getElementById(pageId);
-      if(activeSection) {
-        activeSection.classList.add('active');
-      }
+      const targetSection = document.getElementById(pageId);
+      if(targetSection) targetSection.classList.add('active');
 
       event.currentTarget.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* --- CARROSSEL --- */
+    /* CARROSSEL DE FOTOS */
     let currentSlide = 0;
     const slides = document.querySelectorAll('.slide');
 
@@ -818,11 +813,9 @@
       document.getElementById('carouselSlides').style.transform = `translateX(-${currentSlide * 100}%)`;
     }
 
-    setInterval(() => {
-      moveSlide(1);
-    }, 6000);
+    setInterval(() => moveSlide(1), 6000);
 
-    /* --- TEMPORIZADOR POMODORO --- */
+    /* CRONÔMETRO POMODORO */
     let timerInterval = null;
     let secondsLeft = 25 * 60;
     let isRunning = false;
@@ -869,7 +862,7 @@
           } else {
             clearInterval(timerInterval);
             isRunning = false;
-            alert('Tempo concluído! Faça sua pausa ou inicie um novo ciclo.');
+            alert('Ciclo concluído! Aproveite a sua pausa.');
             btn.innerHTML = '<i class="fa-solid fa-play"></i> Iniciar';
           }
         }, 1000);
@@ -883,7 +876,7 @@
       setTimerMode(currentMode);
     }
 
-    /* --- PLANO DE ESTUDOS --- */
+    /* PLANO DE ESTUDOS */
     function gerarPlano() {
       const periodo = document.getElementById('periodoEcolar').value;
       const horas = document.getElementById('tempoLivre').value;
@@ -893,34 +886,31 @@
       let html = '';
 
       if (periodo === 'manha') {
-        html += `<div class="schedule-item"><span><strong>13:30 - 14:00:</strong> Almoço e Descanso Mental</span></div>`;
-        html += `<div class="schedule-item"><span><strong>14:00 - 14:50:</strong> Bloco de Estudos 1 (Revisão da aula de hoje)</span></div>`;
+        html += `<div class="schedule-item"><span><strong>14:00 - 14:50:</strong> Revisão dos conteúdos das aulas da manhã</span></div>`;
         if (horas >= 2) {
-          html += `<div class="schedule-item"><span><strong>15:00 - 15:50:</strong> Bloco de Estudos 2 (Exercícios / Trabalhos)</span></div>`;
+          html += `<div class="schedule-item"><span><strong>15:00 - 15:50:</strong> Resolução de exercícios e lição de casa</span></div>`;
         }
       } else if (periodo === 'tarde') {
-        html += `<div class="schedule-item"><span><strong>09:00 - 09:50:</strong> Bloco de Estudos 1 (Leitura e Resumos)</span></div>`;
+        html += `<div class="schedule-item"><span><strong>09:00 - 09:50:</strong> Leitura e resumos antes do período escolar</span></div>`;
         if (horas >= 2) {
-          html += `<div class="schedule-item"><span><strong>10:00 - 10:50:</strong> Bloco de Estudos 2 (Exercícios da Semana)</span></div>`;
+          html += `<div class="schedule-item"><span><strong>10:00 - 10:50:</strong> Prática com questões e pesquisas</span></div>`;
         }
       } else {
-        html += `<div class="schedule-item"><span><strong>14:00 - 15:00:</strong> Foco Principal de Estudos (Teoria e Prática)</span></div>`;
+        html += `<div class="schedule-item"><span><strong>14:00 - 15:00:</strong> Bloco de estudos concentrado no período da tarde</span></div>`;
       }
 
-      html += `<div class="schedule-item"><span><strong>Dica Especial:</strong> Faça pausas de 5 minutos utilizando a nossa aba <em>Técnica Pomodoro</em> e coloque um <em>Fundo Sonoro</em> para se concentrar!</span></div>`;
+      html += `<div class="schedule-item"><span><strong>Recomendação:</strong> Combine 25 minutos de estudo com os fundos sonoros para potencializar sua retenção de conteúdo!</span></div>`;
 
       content.innerHTML = html;
       res.classList.add('active');
     }
 
-    /* --- SINTETIZADOR DE SONS AMBIENTES (WEB AUDIO API) --- */
+    /* GERADOR DE ÁUDIO AMBIENTE */
     let audioCtx = null;
     let activeNodes = {};
 
     function getAudioContext() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       return audioCtx;
     }
 
@@ -929,12 +919,10 @@
       const ctx = getAudioContext();
 
       if (activeNodes[type]) {
-        // Desligar o som
         activeNodes[type].stop();
         delete activeNodes[type];
         card.classList.remove('playing');
       } else {
-        // Ligar o som sintetizado
         const bufferSize = ctx.sampleRate * 2;
         const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = buffer.getChannelData(0);
